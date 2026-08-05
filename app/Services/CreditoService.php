@@ -32,6 +32,11 @@ class CreditoService
     {
         // actualizar un registro en la tabla creditos
         $credito = Credito::find($data['id']);
+
+        // Llamar funcion privada para calcular la cuota
+        $cuota = $this->calcularCuota($data['valorCredito'], $data['plazo'], $data['tasaInteres']);
+        $data['cuota'] = $cuota;
+
         $credito->update($data);
 
         return "Credito actualizado correctamente";

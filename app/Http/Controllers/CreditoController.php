@@ -53,8 +53,11 @@ class CreditoController extends Controller
         $validatedData = $request->validate([
             "cedula" => "nullable|string|max:10",
             "nombres" => "nullable|string|max:50",
+            "plazo" => "nullable|numeric|min:0",
             "apellidos" => "nullable|string|max:50",
+            "tasaInteres" => "nullable|numeric|min:0",
             "valorCredito" => "nullable|numeric|min:0",
+            "id"=>"required|numeric|max:10",
         ]);
 
         // Enviar en array al Servicio 
